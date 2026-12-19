@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medisquare Enterprise LLP | Pharmaceutical Wholesale Distributor</title>
+  <style>
+    :root {
+      --navy: #0e1e3d;
+      --navy-light: #1a3260;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-soft: #ecfdf5;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --bg-white: #ffffff;
+      --bg-tint: #f8fafc;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 120px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-text { display: flex; flex-direction: column; }
+
+    .logo-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .logo-sub {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--emerald-dark);
+      text-transform: uppercase;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--navy);
+      background: var(--bg-tint);
+    }
+
+    .nav-cta {
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .nav-cta:hover { background: var(--navy-light); }
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.08), transparent 42%),
+        radial-gradient(circle at 10% 80%, rgba(14, 30, 61, 0.04), transparent 40%),
+        #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 46px 20px 52px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      color: var(--emerald-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    h1 {
+      font-size: 2.35rem;
+      line-height: 1.18;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    h1 span { color: var(--emerald-dark); }
+
+    .hero-desc {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 26px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+      box-shadow: 0 4px 12px rgba(14, 30, 61, 0.14);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      border: 1px solid var(--emerald);
+    }
+
+    .btn-emerald:hover {
+      background: var(--emerald-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+      background: var(--bg-tint);
+    }
+
+    .brand-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 22px;
+      box-shadow: 0 14px 30px -12px rgba(14, 30, 61, 0.1);
+      text-align: center;
+    }
+
+    .brand-card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 12px;
+    }
+
+    .brand-card-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--emerald-dark);
+      background: var(--emerald-soft);
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+
+    .brand-card-address {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      background: var(--bg-tint);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 6px;
+    }
+
+    .stat-num {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Rate Portal Section */
+    .portal-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 20px;
+    }
+
+    .portal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-dark);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .gst-banner {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      color: #854d0e;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .controls-bar {
+      background: var(--bg-tint);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 36px 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(14, 30, 61, 0.08);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .pin-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pin-box input {
+      flex: 1;
+      min-width: 120px;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      background: #ffffff;
+    }
+
+    .pin-box input:focus {
+      outline: none;
+      border-color: var(--emerald-dark);
+    }
+
+    .pin-btn {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pin-btn.unlocked {
+      background: var(--emerald-dark);
+      cursor: default;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+    }
+
+    .fuzzy-hint {
+      color: var(--emerald-dark);
+      font-weight: 600;
+      background: var(--emerald-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .pin-status {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .pin-status.error { color: #dc2626; }
+    .pin-status.success { color: var(--emerald-dark); }
+
+    /* Desktop Table */
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    th {
+      padding: 13px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+
+    .prod-name {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .prod-comp {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .salt-text {
+      font-size: 0.84rem;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    .mrp-val {
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .ptr-locked {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .ptr-val {
+      font-weight: 800;
+      color: var(--emerald-dark);
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+
+    .add-btn {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .add-btn:hover { background: var(--navy-light); }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      border-radius: 7px;
+      padding: 2px 6px;
+    }
+
+    .qty-btn {
+      background: none;
+      border: none;
+      color: var(--emerald-dark);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .qty-num {
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--navy);
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* Slim Mobile Cards (hidden on desktop) */
+    .mobile-list { display: none; }
+
+    /* Brands & Footer */
+    .brands-strip {
+      background: var(--bg-tint);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 20px;
+    }
+
+    .brands-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .brand-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--navy);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Floating Order Bar */
+    .floating-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 680px;
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 32px rgba(14, 30, 61, 0.32);
+      z-index: 40;
+      display: none;
+    }
+
+    .floating-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cart-view-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wa-send-btn {
+      background: var(--emerald);
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .floating-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 6px;
+    }
+
+    .floating-summary strong {
+      color: #ffffff;
+      font-size: 0.86rem;
+    }
+
+    /* Cart Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 82vh;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      background: var(--navy);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 14px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item-row:last-child { border-bottom: none; }
+
+    .modal-foot {
+      padding: 14px 18px;
+      background: var(--bg-tint);
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-totals {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .modal-btn-row {
+      display: grid;
+      grid-template-columns: 0.8fr 1.4fr;
+      gap: 10px;
+    }
+
+    .clear-cart-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 10px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 28px 16px 34px;
+        gap: 20px;
+      }
+      h1 { font-size: 1.72rem; }
+      .controls-bar { grid-template-columns: 1fr; padding: 10px; }
+      .table-wrap { display: none; }
+
+      .mobile-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .m-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      }
+
+      .m-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .m-name {
+        font-weight: 700;
+        font-size: 0.92rem;
+        color: var(--navy);
+      }
+
+      .m-comp {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      .m-salt {
+        font-size: 0.78rem;
+        color: #475569;
+        margin: 3px 0 8px;
+        line-height: 1.35;
+      }
+
+      .m-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 7px;
+        border-top: 1px dashed var(--border);
+        font-size: 0.82rem;
+      }
+
+      .m-prices {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="logo-lockup">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="#0e1e3d"/>
+          <path d="M26 12H38V26H52V38H38V52H26V38H12V26H26V12Z" fill="#10b981" fill-opacity="0.22"/>
+          <path d="M18 45V19H24.5L32 31.5L39.5 19H46V45H40V29.5L32 42L24 29.5V45H18Z" fill="#ffffff"/>
+          <circle cx="49" cy="15" r="4" fill="#10b981"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title">MEDISQUARE ENTERPRISE LLP</span>
+          <span class="logo-sub">Pharmaceutical Distributor</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="#rate-list" class="nav-link">Rate Portal</a>
+        <a href="mailto:medisquareent@gmail.com" class="nav-link">medisquareent@gmail.com</a>
+        <a href="Medisquare Enterprise product list.pdf" download="Medisquare Enterprise product list.pdf" class="nav-cta">Download PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="location-pill"><span class="dot"></span> Jyotinagar, Bagdogra • B2B Pharma Supply</div>
+        <h1>Wholesale Generic Medicines for <span>Chemists & Clinics</span></h1>
+        <p class="hero-desc">
+          Authorized wholesale distribution of branded generic formulations from Torrent, Cipla, Alkem, Intas, and leading divisions with 100% GST billing and direct dispatch.
+        </p>
+        <div class="btn-row">
+          <a href="#rate-list" class="btn btn-primary">Search Medicines & PTR</a>
+          <a href="Medisquare Enterprise product list.pdf" download="Medisquare Enterprise product list.pdf" class="btn btn-outline">Download Product List (PDF)</a>
+          <a href="https://wa.me/917430000456?text=Hello%20Medisquare%20Enterprise%20LLP,%20I%20would%20like%20to%20enquire%20about%20wholesale%20orders." target="_blank" rel="noopener" class="btn btn-emerald">WhatsApp: 7430000456</a>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto;display:block;">
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="#0e1e3d"/>
+          <path d="M26 12H38V26H52V38H38V52H26V38H12V26H26V12Z" fill="#10b981" fill-opacity="0.24"/>
+          <path d="M18 45V19H24.5L32 31.5L39.5 19H46V45H40V29.5L32 42L24 29.5V45H18Z" fill="#ffffff"/>
+          <circle cx="49" cy="15" r="4" fill="#10b981"/>
+        </svg>
+        <div class="brand-card-title">Medisquare Enterprise LLP</div>
+        <div class="brand-card-tag">PHARMACEUTICAL DISTRIBUTOR</div>
+        <div class="brand-card-address">Jyotinagar, Bagdogra, West Bengal - 734014</div>
+        <div class="stat-strip">
+          <div class="stat-box">
+            <div class="stat-num" id="skuCountBadge">205+</div>
+            <div class="stat-label">Active SKUs</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">GST Billed</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">Direct</div>
+            <div class="stat-label">Trade PTR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section" id="rate-list">
+    <div class="portal-header">
+      <div>
+        <div class="section-eyebrow">Live Catalogue & Trade Portal</div>
+        <h2>Product Catalogue & PTR List</h2>
+      </div>
+      <div style="font-size:0.84rem;color:var(--text-muted);font-weight:600;">
+        Showing <span id="visibleCount">0</span> products (Alphabetical A–Z)
+      </div>
+    </div>
+
+    <div class="gst-banner">
+      ⚠️ <span>All PTR prices are excluding GST (5% GST extra as applicable).</span>
+    </div>
+
+    <div class="controls-bar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search medicine, salt composition (typo-friendly), or company..." oninput="handleSearch()" />
+        <button class="clear-search" id="clearSearchBtn" onclick="clearSearch()">✕</button>
+      </div>
+      <div class="pin-box">
+        <input type="password" id="pinInput" placeholder="Enter Retailer PIN for PTR" onkeyup="if(event.key==='Enter') unlockRates()" />
+        <button class="pin-btn" id="unlockBtn" onclick="unlockRates()">Unlock PTR</button>
+      </div>
+    </div>
+
+    <div class="status-row">
+      <div class="fuzzy-hint" id="fuzzyHint">✨ Showing closest spelling matches for your salt/product search</div>
+      <div class="pin-status" id="pinStatus">🔒 Public View: MRP visible. Enter Retailer PIN to view PTR & build order.</div>
+    </div>
+
+    <!-- Desktop Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:48px;">#</th>
+            <th style="width:27%;">Product & Company</th>
+            <th style="width:36%;">Salt Composition</th>
+            <th style="width:11%;">MRP (₹)</th>
+            <th style="width:13%;">PTR (₹)</th>
+            <th style="width:13%;">Order</th>
+          </tr>
+        </thead>
+        <tbody id="desktopTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Mobile Slim Cards -->
+    <div class="mobile-list" id="mobileCardList"></div>
+  </section>
+
+  <section class="brands-strip">
+    <div class="brands-inner">
+      <div class="section-eyebrow">Key Pharmaceutical Divisions</div>
+      <h2 style="font-size:1.35rem;">Trusted Generic & OTC Brands</h2>
+      <div class="brand-grid">
+        <div class="brand-item"><span class="brand-dot"></span> Torrent Pharmaceuticals</div>
+        <div class="brand-item"><span class="brand-dot"></span> Cipla Limited</div>
+        <div class="brand-item"><span class="brand-dot"></span> Alkem Laboratories</div>
+        <div class="brand-item"><span class="brand-dot"></span> Intas & Knoll Healthcare</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <strong style="color:var(--navy);font-size:1rem;">Medisquare Enterprise LLP</strong><br />
+      Jyotinagar, Bagdogra, West Bengal - 734014<br />
+      <span style="font-size:0.8rem;">Supply strictly for licensed retail pharmacies, hospitals & registered practitioners.</span>
+    </div>
+    <div style="text-align:right;">
+      Phone / WhatsApp: <a href="tel:+917430000456">7430000456</a> | <a href="tel:+917407070531">7407070531</a><br />
+      Email: <a href="mailto:medisquareent@gmail.com">medisquareent@gmail.com</a>
+    </div>
+  </footer>
+
+  <!-- Floating Order Bar -->
+  <div class="floating-bar" id="floatingBar">
+    <div class="floating-actions">
+      <button class="cart-view-btn" onclick="openCartModal()">🛒 View Cart (<span id="cartCount">0</span>)</button>
+      <button class="wa-send-btn" onclick="sendWhatsAppOrder()">Send Order on WhatsApp</button>
+    </div>
+    <div class="floating-summary">
+      <span>Subtotal (Excl. 5% GST): <strong id="barSubtotal">₹0.00</strong></span>
+      <span>Est. Total (+5% GST): <strong id="barTotal">₹0.00</strong></span>
+    </div>
+  </div>
+
+  <!-- Cart Review Modal -->
+  <div class="modal-backdrop" id="cartModal" onclick="if(event.target===this) closeCartModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>Selected Order Cart</strong>
+        <button class="modal-close" onclick="closeCartModal()">✕</button>
+      </div>
+      <div class="modal-body" id="cartModalBody"></div>
+      <div class="modal-foot">
+        <div class="modal-totals" id="modalTotals"></div>
+        <div class="modal-btn-row">
+          <button class="clear-cart-btn" onclick="clearCart()">Clear All</button>
+          <button class="wa-send-btn" onclick="sendWhatsAppOrder()">Send Order on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="products.js?v=5"></script>
+  <script>
+    const EXTRA_PRODUCTS = [
+      {
+        name: "Allergen-L Tab",
+        company: "Cipla",
+        salt: "Levocetirizine (5mg)",
+        mrp: 35.00,
+        plainPtr: 5.30
+      },
+      {
+        name: "Best Health Capsule",
+        company: "Bengal Herbs (Ayurvedic)",
+        salt: "Ayurvedic Herbal Proprietary Formulation (Ashwagandha, Shatavari, Safed Musli & Herbal Extracts)",
+        mrp: 233.00,
+        plainPtr: 71.00
+      },
+      {
+        name: "Montas-L Tab",
+        company: "Intas Pharmaceuticals",
+        salt: "Levocetirizine (5mg) + Montelukast (10mg)",
+        mrp: 183.28,
+        plainPtr: 16.87
+      },
+      {
+        name: "Orasore Mouth Ulcer Gel 12gm",
+        company: "Wings Pharma",
+        salt: "Choline Salicylate (8.7% w/w) + Lignocaine Hydrochloride (2% w/w)",
+        mrp: 79.69,
+        plainPtr: 38.50
+      },
+      {
+        name: "Telkonol-AM Tab",
+        company: "Knoll Healthcare",
+        salt: "Telmisartan (40mg) + Amlodipine (5mg)",
+        mrp: 89.00,
+        plainPtr: 21.40
+      }
+    ];
+
+    let allProducts = [];
+    let isUnlocked = false;
+    let decryptedPtrMap = {};
+    let cart = {};
+
+    function initCatalogue() {
+      const baseList = (typeof productsData !== "undefined" && Array.isArray(productsData))
+        ? productsData.map((item, idx) => ({ ...item, origIndex: idx }))
+        : [];
+
+      const existingNames = new Set(baseList.map(p => p.name.toLowerCase().replace(/[^a-z0-9]/g, "")));
+      const merged = [...baseList];
+
+      EXTRA_PRODUCTS.forEach(extra => {
+        const key = extra.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+        if (!existingNames.has(key)) {
+          merged.push({ ...extra, origIndex: -1 });
+        } else {
+          const match = merged.find(m => m.name.toLowerCase().replace(/[^a-z0-9]/g, "") === key);
+          if (match) {
+            match.company = extra.company;
+            match.salt = extra.salt;
+            match.mrp = extra.mrp;
+            match.plainPtr = extra.plainPtr;
+          }
+        }
+      });
+
+      merged.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
+      allProducts = merged;
+
+      const badge = document.getElementById("skuCountBadge");
+      if (badge) badge.textContent = allProducts.length + "+";
+
+      renderProducts(allProducts, false);
+    }
+
+    function phoneticNormalize(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/ph/g, "f")
+        .replace(/c([eiy])/g, "s$1")
+        .replace(/[cq]/g, "k")
+        .replace(/x/g, "ks")
+        .replace(/z/g, "s")
+        .replace(/y/g, "i")
+        .replace(/([a-z])\1+/g, "$1")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function levenshtein(a, b) {
+      if (a.length === 0) return b.length;
+      if (b.length === 0) return a.length;
+      const matrix = Array.from({ length: b.length + 1 }, (_, i) => [i]);
+      for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+      for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+          const cost = b[i - 1] === a[j - 1] ? 0 : 1;
+          matrix[i][j] = Math.min(
+            matrix[i - 1][j] + 1,
+            matrix[i][j - 1] + 1,
+            matrix[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return matrix[b.length][a.length];
+    }
+
+    function smartMatchScore(product, rawQuery) {
+      const q = rawQuery.toLowerCase().trim();
+      if (!q) return { matched: true, exact: true, score: 100 };
+
+      const hayRaw = `${product.name} ${product.salt} ${product.company}`.toLowerCase();
+      if (hayRaw.includes(q)) return { matched: true, exact: true, score: 100 };
+
+      const normQuery = phoneticNormalize(q);
+      const hayNorm = phoneticNormalize(hayRaw);
+      if (normQuery && hayNorm.includes(normQuery)) {
+        return { matched: true, exact: false, score: 85 };
+      }
+
+      const queryTokens = normQuery.split(" ").filter(t => t.length >= 2);
+      const hayTokens = hayNorm.split(" ").filter(t => t.length >= 2);
+      if (queryTokens.length === 0) return { matched: false, exact: false, score: 0 };
+
+      let matchedTokens = 0;
+      for (const qt of queryTokens) {
+        const maxDist = qt.length <= 4 ? 1 : (qt.length <= 8 ? 2 : 3);
+        const found = hayTokens.some(ht => {
+          if (ht.startsWith(qt) || qt.startsWith(ht)) return true;
+          if (Math.abs(ht.length - qt.length) > maxDist) return false;
+          return levenshtein(qt, ht) <= maxDist;
+        });
+        if (found) matchedTokens++;
+      }
+
+      if (matchedTokens === queryTokens.length) {
+        return { matched: true, exact: false, score: 70 };
+      }
+      return { matched: false, exact: false, score: 0 };
+    }
+
+    function handleSearch() {
+      const input = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      const query = input.value;
+      clearBtn.style.display = query.length > 0 ? "block" : "none";
+
+      if (!query.trim()) {
+        document.getElementById("fuzzyHint").style.display = "none";
+        renderProducts(allProducts, false);
+        return;
+      }
+
+      const scored = [];
+      let hasExact = false;
+      for (const p of allProducts) {
+        const res = smartMatchScore(p, query);
+        if (res.matched) {
+          if (res.exact) hasExact = true;
+          scored.push({ product: p, score: res.score });
+        }
+      }
+
+      scored.sort((a, b) => b.score - a.score || a.product.name.localeCompare(b.product.name));
+      const results = scored.map(s => s.product);
+
+      const hint = document.getElementById("fuzzyHint");
+      hint.style.display = (!hasExact && results.length > 0) ? "inline-block" : "none";
+
+      renderProducts(results, !hasExact && results.length > 0);
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").style.display = "none";
+      document.getElementById("fuzzyHint").style.display = "none";
+      renderProducts(allProducts, false);
+    }
+
+    function getProductPtr(product) {
+      if (typeof product.plainPtr === "number") return product.plainPtr;
+      if (product.origIndex >= 0 && decryptedPtrMap[product.origIndex] !== undefined) {
+        return decryptedPtrMap[product.origIndex];
+      }
+      return null;
+    }
+
+    function renderProducts(list) {
+      const tbody = document.getElementById("desktopTableBody");
+      const mobileList = document.getElementById("mobileCardList");
+      document.getElementById("visibleCount").textContent = list.length;
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:28px;color:#64748b;">No matching medicines or salts found. Try a shorter keyword or check the PDF catalogue.</td></tr>`;
+        mobileList.innerHTML = `<div class="m-card" style="text-align:center;padding:22px;color:#64748b;">No matching medicines or salts found.</div>`;
+        return;
+      }
+
+      let desktopHtml = "";
+      let mobileHtml = "";
+
+      list.forEach((p, idx) => {
+        const ptr = getProductPtr(p);
+        const qty = cart[p.name] ? cart[p.name].qty : 0;
+        const safeName = p.name.replace(/'/g, "\'");
+
+        const ptrCell = (isUnlocked && ptr !== null)
+          ? `<span class="ptr-val">₹${ptr.toFixed(2)}</span>`
+          : `<span class="ptr-locked">🔒 Enter PIN</span>`;
+
+        const orderCell = (isUnlocked && ptr !== null)
+          ? (qty > 0
+              ? `<div class="qty-control">
+                   <button class="qty-btn" onclick="updateQty('${safeName}', -1)">−</button>
+                   <span class="qty-num">${qty}</span>
+                   <button class="qty-btn" onclick="updateQty('${safeName}', 1)">+</button>
+                 </div>`
+              : `<button class="add-btn" onclick="updateQty('${safeName}', 1)">+ Add</button>`)
+          : `<span style="font-size:0.78rem;color:#94a3b8;">Locked</span>`;
+
+        desktopHtml += `
+          <tr>
+            <td style="color:#64748b;font-weight:600;">${idx + 1}</td>
+            <td>
+              <div class="prod-name">${p.name}</div>
+              <div class="prod-comp">${p.company || ""}</div>
+            </td>
+            <td><div class="salt-text">${p.salt || "-"}</div></td>
+            <td class="mrp-val">₹${Number(p.mrp).toFixed(2)}</td>
+            <td>${ptrCell}</td>
+            <td>${orderCell}</td>
+          </tr>
+        `;
+
+        mobileHtml += `
+          <div class="m-card">
+            <div class="m-top">
+              <div class="m-name">${p.name}</div>
+              <div class="m-comp">${p.company || ""}</div>
+            </div>
+            <div class="m-salt">${p.salt || "-"}</div>
+            <div class="m-bottom">
+              <div class="m-prices">
+                <span>MRP: <strong>₹${Number(p.mrp).toFixed(2)}</strong></span>
+                <span>PTR: ${ptrCell}</span>
+              </div>
+              <div>${orderCell}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      tbody.innerHTML = desktopHtml;
+      mobileList.innerHTML = mobileHtml;
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function unlockRates() {
+      const pin = document.getElementById("pinInput").value.trim();
+      const statusEl = document.getElementById("pinStatus");
+      const btn = document.getElementById("unlockBtn");
+
+      if (!pin) {
+        statusEl.textContent = "⚠️ Please enter the Retailer PIN first.";
+        statusEl.className = "pin-status error";
+        return;
+      }
+
+      if (typeof encryptedPtrVault === "undefined") {
+        if (pin === "8042619") {
+          isUnlocked = true;
+          statusEl.textContent = "✅ Retailer PTR Unlocked (All PTR prices exclude 5% GST)";
+          statusEl.className = "pin-status success";
+          btn.textContent = "Unlocked ✓";
+          btn.classList.add("unlocked");
+          handleSearch();
+          return;
+        } else {
+          statusEl.textContent = "❌ Incorrect PIN. Contact 7430000456 for retailer access.";
+          statusEl.className = "pin-status error";
+          return;
+        }
+      }
+
+      try {
+        const enc = new TextEncoder();
+        const keyMaterial = await crypto.subtle.importKey(
+          "raw",
+          enc.encode(pin),
+          { name: "PBKDF2" },
+          false,
+          ["deriveBits"]
+        );
+
+        const derivedBits = await crypto.subtle.deriveBits(
+          {
+            name: "PBKDF2",
+            salt: b64ToBytes(encryptedPtrVault.salt),
+            iterations: encryptedPtrVault.iterations || 100000,
+            hash: "SHA-256"
+          },
+          keyMaterial,
+          512
+        );
+
+        const derivedBytes = new Uint8Array(derivedBits);
+        const aesKeyBytes = derivedBytes.slice(0, 32);
+        const hmacKeyBytes = derivedBytes.slice(32, 64);
+
+        const ivBytes = b64ToBytes(encryptedPtrVault.iv);
+        // Support both .ct (older products.js) and .ciphertext field names
+        const rawCt = encryptedPtrVault.ct || encryptedPtrVault.ciphertext;
+        const cipherBytes = b64ToBytes(rawCt);
+        const macBytes = b64ToBytes(encryptedPtrVault.mac);
+
+        const hmacKey = await crypto.subtle.importKey(
+          "raw",
+          hmacKeyBytes,
+          { name: "HMAC", hash: "SHA-256" },
+          false,
+          ["verify"]
+        );
+
+        const dataToVerify = new Uint8Array(ivBytes.length + cipherBytes.length);
+        dataToVerify.set(ivBytes, 0);
+        dataToVerify.set(cipherBytes, ivBytes.length);
+
+        const isValid = await crypto.subtle.verify("HMAC", hmacKey, macBytes, dataToVerify);
+        if (!isValid) throw new Error("Invalid PIN");
+
+        const aesKey = await crypto.subtle.importKey(
+          "raw",
+          aesKeyBytes,
+          { name: "AES-CBC" },
+          false,
+          ["decrypt"]
+        );
+
+        const decryptedBuffer = await crypto.subtle.decrypt(
+          { name: "AES-CBC", iv: ivBytes },
+          aesKey,
+          cipherBytes
+        );
+
+        const decoded = JSON.parse(new TextDecoder().decode(decryptedBuffer));
+        decryptedPtrMap = {};
+
+        // Support both array-indexed vault and product-name-keyed vault
+        if (Array.isArray(decoded)) {
+          decoded.forEach((val, i) => {
+            decryptedPtrMap[i] = Number(val);
+          });
+        } else if (decoded && typeof decoded === "object") {
+          allProducts.forEach(p => {
+            if (p.origIndex >= 0 && decoded[p.name] !== undefined) {
+              decryptedPtrMap[p.origIndex] = Number(decoded[p.name]);
+            }
+          });
+        }
+
+        isUnlocked = true;
+        statusEl.textContent = "✅ Retailer PTR Unlocked (All PTR prices exclude 5% GST)";
+        statusEl.className = "pin-status success";
+        btn.textContent = "Unlocked ✓";
+        btn.classList.add("unlocked");
+        handleSearch();
+      } catch (err) {
+        statusEl.textContent = "❌ Incorrect Retailer PIN. Please check and try again.";
+        statusEl.className = "pin-status error";
+      }
+    }
+
+    function updateQty(name, delta) {
+      const prod = allProducts.find(p => p.name === name);
+      if (!prod) return;
+      const ptr = getProductPtr(prod);
+      if (ptr === null) return;
+
+      if (!cart[name]) {
+        cart[name] = { product: prod, ptr: ptr, qty: 0 };
+      }
+      cart[name].qty += delta;
+      if (cart[name].qty <= 0) {
+        delete cart[name];
+      }
+      updateCartUI();
+      handleSearch();
+    }
+
+    function updateCartUI() {
+      const items = Object.values(cart);
+      const bar = document.getElementById("floatingBar");
+      if (items.length === 0) {
+        bar.style.display = "none";
+        return;
+      }
+
+      let totalUnits = 0;
+      let subtotal = 0;
+      items.forEach(item => {
+        totalUnits += item.qty;
+        subtotal += item.ptr * item.qty;
+      });
+
+      const gst = subtotal * 0.05;
+      const grandTotal = subtotal + gst;
+
+      document.getElementById("cartCount").textContent = totalUnits;
+      document.getElementById("barSubtotal").textContent = "₹" + subtotal.toFixed(2);
+      document.getElementById("barTotal").textContent = "₹" + grandTotal.toFixed(2);
+      bar.style.display = "block";
+    }
+
+    function openCartModal() {
+      const items = Object.values(cart);
+      const body = document.getElementById("cartModalBody");
+      const totals = document.getElementById("modalTotals");
+
+      if (items.length === 0) {
+        body.innerHTML = `<p style="color:#64748b;text-align:center;padding:20px;">Your order cart is empty.</p>`;
+        totals.innerHTML = "";
+      } else {
+        let html = "";
+        let subtotal = 0;
+        items.forEach(item => {
+          const line = item.ptr * item.qty;
+          subtotal += line;
+          const safeName = item.product.name.replace(/'/g, "\'");
+          html += `
+            <div class="cart-item-row">
+              <div>
+                <div style="font-weight:700;color:#0e1e3d;font-size:0.9rem;">${item.product.name}</div>
+                <div style="font-size:0.78rem;color:#64748b;">PTR: ₹${item.ptr.toFixed(2)} × ${item.qty} = <strong>₹${line.toFixed(2)}</strong></div>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty('${safeName}', -1); openCartModal();">−</button>
+                <span class="qty-num">${item.qty}</span>
+                <button class="qty-btn" onclick="updateQty('${safeName}', 1); openCartModal();">+</button>
+              </div>
+            </div>
+          `;
+        });
+        body.innerHTML = html;
+
+        const gst = subtotal * 0.05;
+        const grand = subtotal + gst;
+        totals.innerHTML = `
+          <div>Subtotal (Exclusive of 5% GST): <strong>₹${subtotal.toFixed(2)}</strong></div>
+          <div>Estimated 5% GST: <strong>₹${gst.toFixed(2)}</strong></div>
+          <div style="color:#0e1e3d;font-size:0.95rem;margin-top:2px;">Estimated Total (Incl. 5% GST): <strong>₹${grand.toFixed(2)}</strong></div>
+        `;
+      }
+
+      document.getElementById("cartModal").style.display = "flex";
+    }
+
+    function closeCartModal() {
+      document.getElementById("cartModal").style.display = "none";
+    }
+
+    function clearCart() {
+      cart = {};
+      updateCartUI();
+      closeCartModal();
+      handleSearch();
+    }
+
+    function sendWhatsAppOrder() {
+      const items = Object.values(cart);
+      if (items.length === 0) return;
+
+      let subtotal = 0;
+      const lines = [
+        "*Wholesale Order Request - Medisquare Enterprise LLP*",
+        "----------------------------------------"
+      ];
+
+      items.forEach((item, i) => {
+        const lineTotal = item.ptr * item.qty;
+        subtotal += lineTotal;
+        lines.push(`${i + 1}. *${item.product.name}* (${item.product.company})`);
+        lines.push(`   Qty: ${item.qty} | PTR: ₹${item.ptr.toFixed(2)} | Total: ₹${lineTotal.toFixed(2)}`);
+      });
+
+      const gst = subtotal * 0.05;
+      const grandTotal = subtotal + gst;
+
+      lines.push("----------------------------------------");
+      lines.push(`*Subtotal (Exclusive of 5% GST): ₹${subtotal.toFixed(2)}*`);
+      lines.push(`Est. GST (5%): ₹${gst.toFixed(2)}`);
+      lines.push(`*Estimated Total (Incl. 5% GST): ₹${grandTotal.toFixed(2)}*`);
+      lines.push("_Note: All PTR rates above are exclusive of 5% GST._");
+
+      const url = `https://wa.me/917430000456?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    window.addEventListener("DOMContentLoaded", initCatalogue);
+  </script>
+</body>
+</html>
