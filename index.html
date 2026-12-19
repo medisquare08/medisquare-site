@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medisquare Enterprise LLP | Pharmaceutical Wholesale Distributor</title>
+  <style>
+    :root {
+      --navy: #0e1e3d;
+      --navy-light: #1e3a8a;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --bg-white: #ffffff;
+      --bg-soft: #f8fafc;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-white);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-link:hover {
+      color: var(--navy);
+    }
+
+    .btn-sm {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 16px 28px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .loc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: var(--emerald-dark);
+      border: 1px solid #a7f3d0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 2.15rem;
+      line-height: 1.18;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      max-width: 580px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover {
+      background: var(--emerald-dark);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #cbd5e1;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .brand-card {
+      background: linear-gradient(145deg, #0e1e3d 0%, #162d59 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(14, 30, 61, 0.14);
+    }
+
+    .brand-card-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-top: 12px;
+    }
+
+    .brand-card-badge {
+      display: inline-block;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin: 8px 0;
+    }
+
+    .brand-card-addr {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 14px;
+    }
+
+    .stat-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      color: #cbd5e1;
+    }
+
+    .catalogue-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 16px 120px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .gst-banner {
+      display: inline-block;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      color: #854d0e;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      margin: 6px 0;
+    }
+
+    .section-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .controls-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .pin-wrap {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    .btn-unlock {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-msg {
+      grid-column: 1 / -1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-msg.error {
+      color: #dc2626;
+    }
+
+    .status-msg.success {
+      color: var(--emerald-dark);
+    }
+
+    .fuzzy-note {
+      grid-column: 1 / -1;
+      font-size: 0.8rem;
+      color: var(--emerald-dark);
+      font-weight: 600;
+      display: none;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    th {
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .prod-name {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+
+    .prod-comp {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .salt-text {
+      color: #334155;
+      font-size: 0.83rem;
+    }
+
+    .mrp-val {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .ptr-locked {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .ptr-unlocked {
+      font-weight: 800;
+      color: var(--emerald-dark);
+      font-size: 0.94rem;
+    }
+
+    .add-btn {
+      background: var(--emerald);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+
+    .qty-btn {
+      background: transparent;
+      border: none;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .qty-val {
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--navy);
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .floating-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 14px;
+      width: calc(100% - 24px);
+      max-width: 680px;
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 28px rgba(14, 30, 61, 0.28);
+      z-index: 50;
+      display: none;
+    }
+
+    .bar-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .bar-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .bar-btn-cart {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .bar-btn-wa {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .bar-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 82vh;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      padding: 14px 16px;
+      background: var(--navy);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 12px 16px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .modal-foot {
+      padding: 12px 16px;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 16px 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 22px;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+
+      .controls-box {
+        grid-template-columns: 1fr;
+      }
+
+      .table-wrap {
+        border: none;
+        background: transparent;
+      }
+
+      table, thead, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      }
+
+      td {
+        padding: 0;
+        border: none;
+      }
+
+      td.col-idx {
+        display: none;
+      }
+
+      td.col-prod {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 3px;
+      }
+
+      td.col-salt {
+        font-size: 0.79rem;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+        border-bottom: 1px dashed var(--border);
+      }
+
+      .mob-price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+
+      td.col-mrp, td.col-ptr, td.col-act {
+        display: inline-block;
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand-group">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="14" fill="#0e1e3d"/>
+          <path d="M16 14H28V19H21V45H28V50H16V14Z" fill="#10b981"/>
+          <path d="M48 14H36V19H43V45H36V50H48V14Z" fill="#10b981"/>
+          <path d="M23 41V23H27.5L32 31.5L36.5 23H41V41H36.8V30.2L32 38.5L27.2 30.2V41H23Z" fill="#ffffff"/>
+        </svg>
+        <div>
+          <div class="brand-title">MEDISQUARE ENTERPRISE LLP</div>
+          <div class="brand-sub">Pharmaceutical Distributor</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="#rate-list" class="nav-link">Rate Portal</a>
+        <a href="mailto:medisquareent@gmail.com" class="nav-link">medisquareent@gmail.com</a>
+        <a href="Medisquare Enterprise product list.pdf" download="Medisquare Enterprise product list.pdf" class="btn-sm">Download PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="loc-pill">Jyotinagar, Bagdogra • Pharmaceutical Distributor</div>
+      <h1>Trusted Wholesale Partner for Branded Generic Medicines</h1>
+      <p class="hero-desc">
+        Supplying chemists, retail medical stores, and clinics with genuine generic formulations from India's top pharmaceutical companies—backed by 100% GST billing, batch & expiry transparency, and fast WhatsApp ordering.
+      </p>
+      <div class="hero-btns">
+        <a href="#rate-list" class="btn btn-emerald">View Live Rate List</a>
+        <a href="Medisquare Enterprise product list.pdf" download="Medisquare Enterprise product list.pdf" class="btn btn-navy">Download Full PDF</a>
+        <a href="https://wa.me/917430000456?text=Hello%20Medisquare%20Enterprise%20LLP,%20I%20would%20like%20to%20enquire%20about%20wholesale%20orders." target="_blank" rel="noopener" class="btn btn-outline">WhatsApp: 7430000456</a>
+      </div>
+      <div class="trust-strip">
+        <span>✓ Proper GST Invoices</span>
+        <span>✓ Verified Batch & Expiry</span>
+        <span>✓ Same-Day Dispatch</span>
+      </div>
+    </div>
+
+    <div class="brand-card">
+      <svg width="58" height="58" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="16" fill="#09152b" stroke="#1e3a8a" stroke-width="2"/>
+        <path d="M16 14H28V19H21V45H28V50H16V14Z" fill="#10b981"/>
+        <path d="M48 14H36V19H43V45H36V50H48V14Z" fill="#10b981"/>
+        <path d="M23 41V23H27.5L32 31.5L36.5 23H41V41H36.8V30.2L32 38.5L27.2 30.2V41H23Z" fill="#ffffff"/>
+      </svg>
+      <div class="brand-card-name">MEDISQUARE ENTERPRISE LLP</div>
+      <div class="brand-card-badge">PHARMACEUTICAL DISTRIBUTOR</div>
+      <div class="brand-card-addr">Jyotinagar, Bagdogra, 734014</div>
+      <div class="stats-row">
+        <div>
+          <div class="stat-num" id="heroCount">200+</div>
+          <div class="stat-lbl">SKUs Ready</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-lbl">GST Billed</div>
+        </div>
+        <div>
+          <div class="stat-num">Direct</div>
+          <div class="stat-lbl">Trade Rates</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalogue-section" id="rate-list">
+    <div class="section-head">
+      <div class="section-kicker" id="catalogKicker">Complete Alphabetical Product List</div>
+      <h2 class="section-title">Product Catalogue & PTR</h2>
+      <div class="gst-banner">All PTR prices are excluding GST (5% GST extra as applicable).</div>
+      <p class="section-sub">Smart search finds medicines, salts, and companies even with minor spelling mistakes.</p>
+    </div>
+
+    <div class="controls-box">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Search medicine, salt composition, or company..." autocomplete="off" />
+      </div>
+      <div class="pin-wrap">
+        <input type="password" id="pinInput" placeholder="Enter Retailer PIN for PTR" inputmode="numeric" />
+        <button type="button" class="btn-unlock" id="unlockBtn" onclick="unlockRates()">Unlock PTR</button>
+      </div>
+      <div class="status-msg" id="statusMsg">Public View: MRP visible. Enter Retailer PIN to view PTR & build order.</div>
+      <div class="fuzzy-note" id="fuzzyNote">Showing closest spelling matches for your search.</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 52px;">#</th>
+            <th>Product Name</th>
+            <th>Composition / Salt</th>
+            <th style="width: 110px;">MRP (₹)</th>
+            <th style="width: 155px;">PTR (₹) • Excl. GST</th>
+            <th style="width: 110px;">Order</th>
+          </tr>
+        </thead>
+        <tbody id="productBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="floating-bar" id="floatingBar">
+    <div class="bar-actions">
+      <button type="button" class="bar-btn bar-btn-cart" onclick="openCart()">🛒 View Cart (<span id="barCount">0</span>)</button>
+      <button type="button" class="bar-btn bar-btn-wa" onclick="sendWhatsAppOrder()">Send Order on WhatsApp</button>
+    </div>
+    <div class="bar-summary">
+      <span>Subtotal (Excl. 5% GST): <strong id="barSubtotal">₹0.00</strong></span>
+      <span>Est. Total (+5% GST): <strong id="barTotal">₹0.00</strong></span>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>Selected Order Cart</strong>
+        <button type="button" onclick="closeCart()" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="modal-body" id="cartItemsList"></div>
+      <div class="modal-foot">
+        <div style="font-size:0.84rem;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;"><span>Subtotal (Exclusive of 5% GST):</span><strong id="modalSub">₹0.00</strong></div>
+          <div style="display:flex;justify-content:space-between;color:#475569;"><span>Estimated 5% GST:</span><span id="modalGst">₹0.00</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.95rem;margin-top:4px;color:#0e1e3d;"><strong>Estimated Total (Incl. 5% GST):</strong><strong id="modalGrand">₹0.00</strong></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" onclick="clearCart()" style="flex:0.45;padding:10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-weight:700;cursor:pointer;">Clear All</button>
+          <button type="button" onclick="sendWhatsAppOrder()" style="flex:1;padding:10px;border-radius:8px;border:none;background:#10b981;color:#fff;font-weight:700;cursor:pointer;">Send Order on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <strong style="color: var(--navy);">Medisquare Enterprise LLP</strong><br />
+      Pharmaceutical Distributor • Jyotinagar, Bagdogra, West Bengal - 734014<br />
+      <span style="font-size: 0.78rem;">Wholesale supply strictly for valid Drug License (DL) holders & registered practitioners.</span>
+    </div>
+    <div>
+      Phone / WhatsApp: <a href="tel:+917430000456" style="color:var(--navy);font-weight:600;text-decoration:none;">7430000456</a> | <a href="tel:+917407070531" style="color:var(--navy);font-weight:600;text-decoration:none;">7407070531</a><br />
+      Email: <a href="mailto:medisquareent@gmail.com" style="color:var(--emerald-dark);font-weight:600;text-decoration:none;">medisquareent@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    let allProducts = [];
+    let ptrMap = {};
+    let isUnlocked = false;
+    let cart = {};
+    const isMobile = () => window.innerWidth <= 768;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function phoneticNormalize(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/ph/g, "f")
+        .replace(/c([eiy])/g, "s$1")
+        .replace(/[cq]/g, "k")
+        .replace(/x/g, "ks")
+        .replace(/z/g, "s")
+        .replace(/y/g, "i")
+        .replace(/w/g, "v")
+        .replace(/([a-z])\1+/g, "$1")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function levenshtein(a, b) {
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+      const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[a.length][b.length];
+    }
+
+    function scoreItem(item, rawQuery) {
+      const q = rawQuery.toLowerCase().trim();
+      if (!q) return { score: 100, fuzzy: false };
+
+      const hay = (item.name + " " + item.salt + " " + item.company).toLowerCase();
+      if (hay.includes(q)) return { score: 100, fuzzy: false };
+
+      const qWords = q.split(/\s+/).filter(Boolean);
+      const hayWords = hay.split(/[^a-z0-9]+/).filter(Boolean);
+      const phonHayWords = phoneticNormalize(hay).split(" ").filter(Boolean);
+
+      let totalScore = 0;
+      let usedFuzzy = false;
+
+      for (const qw of qWords) {
+        if (hay.includes(qw)) {
+          totalScore += 40;
+          continue;
+        }
+        const pqw = phoneticNormalize(qw);
+        let bestDist = 99;
+        for (let i = 0; i < hayWords.length; i++) {
+          const hw = hayWords[i];
+          const phw = phonHayWords[i] || "";
+          if (hw.startsWith(qw) || (pqw.length >= 3 && phw.startsWith(pqw))) {
+            bestDist = 0;
+            break;
+          }
+          const d1 = levenshtein(qw, hw.slice(0, qw.length + 2));
+          const d2 = pqw.length >= 3 ? levenshtein(pqw, phw.slice(0, pqw.length + 2)) : 99;
+          bestDist = Math.min(bestDist, d1, d2);
+        }
+        const maxAllowed = qw.length <= 4 ? 1 : (qw.length <= 7 ? 2 : 3);
+        if (bestDist <= maxAllowed) {
+          totalScore += (30 - bestDist * 7);
+          usedFuzzy = true;
+        } else {
+          return { score: 0, fuzzy: false };
+        }
+      }
+      return { score: totalScore, fuzzy: usedFuzzy };
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function unlockRates() {
+      const pin = document.getElementById("pinInput").value.trim();
+      const status = document.getElementById("statusMsg");
+      if (!pin) {
+        status.className = "status-msg error";
+        status.textContent = "Please enter your Retailer PIN.";
+        return;
+      }
+
+      const vault = window.encryptedPtrVault || window.ptrVault || null;
+      if (!vault) {
+        status.className = "status-msg error";
+        status.textContent = "Encrypted vault not found in products.js.";
+        return;
+      }
+
+      try {
+        const enc = new TextEncoder();
+        const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveBits"]);
+        const saltBytes = b64ToBytes(vault.salt);
+        const iterations = vault.iter || vault.iterations || 100000;
+        const derivedBits = await crypto.subtle.deriveBits(
+          { name: "PBKDF2", salt: saltBytes, iterations: iterations, hash: "SHA-256" },
+          keyMaterial,
+          512
+        );
+        const derived = new Uint8Array(derivedBits);
+        const encKeyBytes = derived.slice(0, 32);
+        const macKeyBytes = derived.slice(32, 64);
+
+        const ivBytes = b64ToBytes(vault.iv);
+        const ctBytes = b64ToBytes(vault.ct || vault.ciphertext);
+
+        if (vault.mac) {
+          const macKey = await crypto.subtle.importKey("raw", macKeyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+          const combined = new Uint8Array(ivBytes.length + ctBytes.length);
+          combined.set(ivBytes, 0);
+          combined.set(ctBytes, ivBytes.length);
+          const validMac = await crypto.subtle.verify("HMAC", macKey, b64ToBytes(vault.mac), combined);
+          if (!validMac) throw new Error("Invalid PIN");
+        }
+
+        const aesKey = await crypto.subtle.importKey("raw", encKeyBytes, { name: "AES-CBC" }, false, ["decrypt"]);
+        const plainBuf = await crypto.subtle.decrypt({ name: "AES-CBC", iv: ivBytes }, aesKey, ctBytes);
+        const decoded = JSON.parse(new TextDecoder().decode(plainBuf));
+
+        ptrMap = {};
+        if (Array.isArray(decoded)) {
+          allProducts.forEach((p, idx) => {
+            if (decoded[idx] !== undefined && decoded[idx] !== null) {
+              ptrMap[p.name] = Number(decoded[idx]);
+            }
+          });
+        } else if (decoded && typeof decoded === "object") {
+          Object.keys(decoded).forEach((k) => {
+            ptrMap[k] = Number(decoded[k]);
+          });
+        }
+
+        isUnlocked = true;
+        status.className = "status-msg success";
+        status.textContent = "✓ Retailer PTRs unlocked (All PTR prices are excluding 5% GST).";
+        renderTable();
+      } catch (err) {
+        status.className = "status-msg error";
+        status.textContent = "Incorrect PIN. Please contact Medisquare Enterprise LLP on WhatsApp for your retailer passcode.";
+      }
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("productBody");
+      const query = document.getElementById("searchInput").value;
+      const fuzzyNote = document.getElementById("fuzzyNote");
+
+      let matched = [];
+      let anyFuzzy = false;
+
+      allProducts.forEach((item, index) => {
+        const res = scoreItem(item, query);
+        if (res.score > 0) {
+          matched.push({ item, index: index + 1, score: res.score });
+          if (res.fuzzy) anyFuzzy = true;
+        }
+      });
+
+      if (query.trim()) {
+        matched.sort((a, b) => b.score - a.score || a.index - b.index);
+      }
+
+      fuzzyNote.style.display = (query.trim() && anyFuzzy && matched.length > 0) ? "block" : "none";
+
+      if (!matched.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:#64748b;">No matching medicines found. Try another brand or salt name.</td></tr>';
+        return;
+      }
+
+      const mobileView = isMobile();
+      tbody.innerHTML = matched.map(({ item, index }) => {
+        const ptrVal = isUnlocked ? (ptrMap[item.name] ?? item.ptr ?? null) : null;
+        const qty = cart[item.name] ? cart[item.name].qty : 0;
+
+        const ptrHtml = isUnlocked && ptrVal !== null
+          ? `<span class="ptr-unlocked">₹${Number(ptrVal).toFixed(2)}</span>`
+          : `<span class="ptr-locked">🔒 Enter PIN</span>`;
+
+        let actionHtml = `<span style="font-size:0.76rem;color:#94a3b8;">Locked</span>`;
+        if (isUnlocked && ptrVal !== null) {
+          if (qty > 0) {
+            actionHtml = `
+              <div class="qty-box">
+                <button type="button" class="qty-btn" onclick="updateQty('${item.name.replace(/'/g, "\'")}', -1)">−</button>
+                <span class="qty-val">${qty}</span>
+                <button type="button" class="qty-btn" onclick="updateQty('${item.name.replace(/'/g, "\'")}', 1)">+</button>
+              </div>`;
+          } else {
+            actionHtml = `<button type="button" class="add-btn" onclick="updateQty('${item.name.replace(/'/g, "\'")}', 1)">+ Add</button>`;
+          }
+        }
+
+        if (mobileView) {
+          return `
+            <tr>
+              <td class="col-prod">
+                <span class="prod-name">${escapeHtml(item.name)}</span>
+                <span class="prod-comp">${escapeHtml(item.company)}</span>
+              </td>
+              <td class="col-salt">${escapeHtml(item.salt)}</td>
+              <td>
+                <div class="mob-price-row">
+                  <span style="font-size:0.8rem;color:#475569;">MRP: <strong style="color:#0f172a;">₹${Number(item.mrp).toFixed(2)}</strong></span>
+                  <span>PTR: ${ptrHtml}</span>
+                  <span>${actionHtml}</span>
+                </div>
+              </td>
+            </tr>`;
+        }
+
+        return `
+          <tr>
+            <td class="col-idx" style="color:#64748b;font-weight:600;">${index}</td>
+            <td class="col-prod">
+              <div class="prod-name">${escapeHtml(item.name)}</div>
+              <div class="prod-comp">${escapeHtml(item.company)}</div>
+            </td>
+            <td class="col-salt">${escapeHtml(item.salt)}</td>
+            <td class="col-mrp"><span class="mrp-val">₹${Number(item.mrp).toFixed(2)}</span></td>
+            <td class="col-ptr">${ptrHtml}</td>
+            <td class="col-act">${actionHtml}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    function updateQty(name, delta) {
+      const item = allProducts.find((p) => p.name === name);
+      if (!item) return;
+      const ptr = ptrMap[name] ?? item.ptr ?? 0;
+      if (!cart[name]) {
+        cart[name] = { name: item.name, company: item.company, ptr: Number(ptr), qty: 0 };
+      }
+      cart[name].qty += delta;
+      if (cart[name].qty <= 0) {
+        delete cart[name];
+      }
+      renderTable();
+      updateBar();
+      if (document.getElementById("cartModal").style.display === "flex") {
+        renderCartModal();
+      }
+    }
+
+    function updateBar() {
+      const keys = Object.keys(cart);
+      const bar = document.getElementById("floatingBar");
+      if (!keys.length) {
+        bar.style.display = "none";
+        return;
+      }
+      let count = 0;
+      let sub = 0;
+      keys.forEach((k) => {
+        count += cart[k].qty;
+        sub += cart[k].ptr * cart[k].qty;
+      });
+      const grand = sub * 1.05;
+      document.getElementById("barCount").textContent = count;
+      document.getElementById("barSubtotal").textContent = "₹" + sub.toFixed(2);
+      document.getElementById("barTotal").textContent = "₹" + grand.toFixed(2);
+      bar.style.display = "block";
+    }
+
+    function openCart() {
+      renderCartModal();
+      document.getElementById("cartModal").style.display = "flex";
+    }
+
+    function closeCart() {
+      document.getElementById("cartModal").style.display = "none";
+    }
+
+    function clearCart() {
+      cart = {};
+      renderTable();
+      updateBar();
+      closeCart();
+    }
+
+    function renderCartModal() {
+      const list = document.getElementById("cartItemsList");
+      const keys = Object.keys(cart);
+      if (!keys.length) {
+        list.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px;">Your cart is empty.</p>';
+        document.getElementById("modalSub").textContent = "₹0.00";
+        document.getElementById("modalGst").textContent = "₹0.00";
+        document.getElementById("modalGrand").textContent = "₹0.00";
+        return;
+      }
+      let sub = 0;
+      list.innerHTML = keys.map((k) => {
+        const it = cart[k];
+        const line = it.ptr * it.qty;
+        sub += line;
+        return `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:700;color:#0e1e3d;font-size:0.88rem;">${escapeHtml(it.name)}</div>
+              <div style="font-size:0.75rem;color:#64748b;">${escapeHtml(it.company)} • PTR: ₹${it.ptr.toFixed(2)}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="qty-box">
+                <button type="button" class="qty-btn" onclick="updateQty('${it.name.replace(/'/g, "\'")}', -1)">−</button>
+                <span class="qty-val">${it.qty}</span>
+                <button type="button" class="qty-btn" onclick="updateQty('${it.name.replace(/'/g, "\'")}', 1)">+</button>
+              </div>
+              <strong style="font-size:0.86rem;min-width:64px;text-align:right;">₹${line.toFixed(2)}</strong>
+            </div>
+          </div>`;
+      }).join("");
+
+      const gst = sub * 0.05;
+      const grand = sub + gst;
+      document.getElementById("modalSub").textContent = "₹" + sub.toFixed(2);
+      document.getElementById("modalGst").textContent = "₹" + gst.toFixed(2);
+      document.getElementById("modalGrand").textContent = "₹" + grand.toFixed(2);
+    }
+
+    function sendWhatsAppOrder() {
+      const keys = Object.keys(cart);
+      if (!keys.length) return;
+      let lines = ["*New Wholesale Order — Medisquare Enterprise LLP*", ""];
+      let sub = 0;
+      keys.forEach((k, idx) => {
+        const it = cart[k];
+        const line = it.ptr * it.qty;
+        sub += line;
+        lines.push(`${idx + 1}. ${it.name} (${it.company}) — Qty: ${it.qty} × ₹${it.ptr.toFixed(2)} = ₹${line.toFixed(2)}`);
+      });
+      const gst = sub * 0.05;
+      const grand = sub + gst;
+      lines.push("");
+      lines.push(`*Subtotal (Exclusive of 5% GST): ₹${sub.toFixed(2)}*`);
+      lines.push(`Estimated GST (5%): ₹${gst.toFixed(2)}`);
+      lines.push(`*Estimated Total (Incl. 5% GST): ₹${grand.toFixed(2)}*`);
+      lines.push("_(All PTR rates above are exclusive of 5% GST)_");
+
+      const url = "https://wa.me/917430000456?text=" + encodeURIComponent(lines.join("\n"));
+      window.open(url, "_blank");
+    }
+
+    function initCatalog() {
+      const raw = window.productsData || window.PRODUCTS || window.catalogProducts || window.products || [];
+      allProducts = raw.map((p) => ({
+        name: p.name || p.product || "",
+        company: p.company || p.brand || "",
+        salt: p.salt || p.composition || "",
+        mrp: Number(p.mrp || 0),
+        ptr: p.ptr !== undefined ? Number(p.ptr) : null
+      })).filter((p) => p.name);
+
+      allProducts.sort((a, b) => a.name.localeCompare(b.name));
+      document.getElementById("catalogKicker").textContent = `Complete Alphabetical Product List (${allProducts.length} Products • A–Z)`;
+      if (allProducts.length > 0) {
+        document.getElementById("heroCount").textContent = allProducts.length + "+";
+      }
+      renderTable();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderTable);
+    document.getElementById("pinInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlockRates();
+    });
+    window.addEventListener("resize", renderTable);
+
+    const script = document.createElement("script");
+    script.src = "products.js?v=" + Date.now();
+    script.onload = initCatalog;
+    script.onerror = () => {
+      document.getElementById("statusMsg").className = "status-msg error";
+      document.getElementById("statusMsg").textContent = "Could not load products.js. Please ensure products.js is in the same folder as index.html.";
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
