@@ -915,12 +915,7 @@
           ? `<span class="ptr-val">&#8377;${p.ptr.toFixed(2)}</span>`
           : `<span class="locked-cell">&#128274; Enter PIN to view</span>`;
 
-        let actionCell = ``;
-        if (isUnlocked) {
-          actionCell = inCart
-            ? `<td><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeQty(${p.serial}, -1)">-</button><span class="qty-num">${inCart.qty}</span><button type="button" class="qty-btn" onclick="changeQty(${p.serial}, 1)">+</button></div></td>`
-            : `<td><button type="button" class="add-cart-btn" onclick="addToCart(${p.serial})">+ Add</button></td>`;
-        }
+        const actionCell = isUnlocked ? `<td class="act" data-serial="${p.serial}">${actionInner(p.serial)}</td>` : ``;
 
         tr.innerHTML = `
           <td style="color:#64748b; font-weight:600;">${p.serial}</td>
@@ -940,12 +935,7 @@
           ? `<span class="m-ptr">PTR: &#8377;${p.ptr.toFixed(2)}</span>`
           : `<span class="m-locked">&#128274; Locked</span>`;
 
-        let mActionHtml = ``;
-        if (isUnlocked) {
-          mActionHtml = inCart
-            ? `<div class="qty-controls"><button type="button" class="qty-btn" onclick="changeQty(${p.serial}, -1)">-</button><span class="qty-num">${inCart.qty}</span><button type="button" class="qty-btn" onclick="changeQty(${p.serial}, 1)">+</button></div>`
-            : `<button type="button" class="add-cart-btn" onclick="addToCart(${p.serial})">+ Add</button>`;
-        }
+        const mActionHtml = isUnlocked ? `<div class="m-act" data-serial="${p.serial}" style="display:contents">${actionInner(p.serial)}</div>` : ``;
 
         card.innerHTML = `
           <div class="m-card-top">
@@ -965,6 +955,18 @@
       });
     }
 
+    function actionInner(serial) {
+      const c = cart.find(x => x.serial === serial);
+      return c
+        ? `<div class="qty-controls"><button type="button" class="qty-btn" onclick="changeQty(${serial}, -1)">-</button><span class="qty-num">${c.qty}</span><button type="button" class="qty-btn" onclick="changeQty(${serial}, 1)">+</button></div>`
+        : `<button type="button" class="add-cart-btn" onclick="addToCart(${serial})">+ Add</button>`;
+    }
+
+    // Update only the tapped product's Add/qty control, so the list never re-renders or re-animates
+    function refreshRow(serial) {
+      document.querySelectorAll('[data-serial="' + serial + '"]').forEach(el => { el.innerHTML = actionInner(serial); });
+    }
+
     function addToCart(serial) {
       if (!unlockedPtrs) return;
       const prod = catalogList[serial - 1];
@@ -974,7 +976,7 @@
       if (existing) existing.qty += 1;
       else cart.push({ serial, name: prod.name, company: prod.company, ptr: ptr, qty: 1 });
       updateOrderBar();
-      renderCatalog();
+      refreshRow(serial);
     }
 
     function changeQty(serial, delta) {
@@ -983,7 +985,7 @@
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       updateOrderBar();
-      renderCatalog();
+      refreshRow(serial);
       if (document.getElementById("cartModalBackdrop").style.display === "flex") {
         if (cart.length === 0) closeCartModal();
         else renderCartModal();
@@ -991,10 +993,11 @@
     }
 
     function clearCart() {
+      const cleared = cart.map(i => i.serial);
       cart = [];
       closeCartModal();
       updateOrderBar();
-      renderCatalog();
+      cleared.forEach(refreshRow);
     }
 
     function updateOrderBar() {
