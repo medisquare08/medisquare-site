@@ -363,10 +363,9 @@
       .float-bit, .spot { display: none; }
     }
 
-    /* ===== Christmas & New Year greetings (auto-hide after 7 Jan 2027) ===== */
+    /* ===== New Year greeting (auto-hides after 7 Jan 2027) ===== */
     .xmas { display: none; }
     .xmas-on .xmas { display: block; }
-    .xmas-on .xmas.lights { display: flex; }
     .xmas-on .xmas.greet-modal { display: none; }
     .xmas-on .xmas.greet-modal.open { display: flex; }
     .xmas-on .xmas.greet-hero { display: inline-block; }
@@ -374,16 +373,7 @@
     .greet-bar b { color: #34d399; }
     .greet-bar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; left: -40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.16), transparent); animation: sweep 5s ease-in-out infinite; }
     .greet-close { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #fff; font-size: 1.2rem; cursor: pointer; line-height: 1; opacity: .8; z-index: 2; }
-    .lights { height: 22px; position: relative; z-index: 49; pointer-events: none; display: flex; justify-content: space-between; overflow: hidden; margin-bottom: -4px; background: linear-gradient(var(--bg-white), transparent); }
-    .lights i { width: 10px; height: 14px; border-radius: 50% 50% 55% 55%; margin-top: 4px; position: relative; animation: twinkle 1.8s ease-in-out infinite; }
-    .lights i::before { content: ""; position: absolute; top: -6px; left: 3px; width: 4px; height: 6px; background: #94a3b8; border-radius: 1px; }
-    .lights i:nth-child(3n) { background: var(--emerald); box-shadow: 0 0 10px 2px rgba(16,185,129,.7); animation-delay: .2s; }
-    .lights i:nth-child(3n+1) { background: var(--navy); box-shadow: 0 0 10px 2px rgba(14,30,61,.45); animation-delay: .7s; }
-    .lights i:nth-child(3n+2) { background: #f5b942; box-shadow: 0 0 10px 2px rgba(245,185,66,.7); animation-delay: 1.2s; }
     @keyframes twinkle { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.85); } }
-    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
-    .flake { position: absolute; top: -20px; color: #fff; text-shadow: 0 0 2px rgba(14,30,61,.25); animation: snowfall var(--d,12s) linear var(--w,0s) infinite; opacity: .3; }
-    @keyframes snowfall { to { transform: translate3d(var(--sx,30px), 110vh, 0) rotate(360deg); } }
     .greet-modal { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(14,30,61,.6); backdrop-filter: blur(4px); }
     .greet-modal.open { display: flex; animation: fadeUp .5s both; }
     .greet-card { position: relative; max-width: 460px; width: 100%; background: #fff; border-radius: 24px; padding: 40px 28px 30px; text-align: center; overflow: hidden; border: 3px solid var(--navy); box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--emerald), 0 30px 70px -10px rgba(0,0,0,.5); animation: popIn .7s .1s both cubic-bezier(.2,.7,.2,1); }
@@ -397,13 +387,13 @@
     .greet-sign { font-weight: 800; color: var(--navy); margin-top: 14px; font-size: .95rem; }
     .greet-sign small { display: block; color: var(--emerald-dark); font-weight: 700; letter-spacing: .1em; font-size: .7rem; text-transform: uppercase; }
     .greet-card .btn { margin-top: 18px; }
+    .greet-hero.xmas { display: none; }
     .greet-hero { display: inline-block; font-size: .8rem; font-weight: 800; color: var(--emerald-dark); background: var(--emerald-soft); border: 1px solid #a7f3d0; padding: 5px 13px; border-radius: 999px; margin-bottom: 14px; animation: fadeUp .8s both; }
-    @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
   </style>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-  <div class="xmas greet-bar" id="greetBar"><span>&#127876; <b>Merry Christmas</b> &amp; <b>Happy New Year 2027</b> from Medisquare Enterprise LLP &#127881;</span><button class="greet-close" aria-label="Close greeting" onclick="document.getElementById('greetBar').style.display='none'">&times;</button></div>
+  <div class="xmas greet-bar" id="greetBar"><span>&#127881; <b>Happy New Year 2027</b> from Medisquare Enterprise LLP &#127881;</span><button class="greet-close" aria-label="Close greeting" onclick="document.getElementById('greetBar').style.display='none'">&times;</button></div>
   <header>
     <div class="nav-inner">
       <a href="#" class="logo-lockup">
@@ -431,14 +421,13 @@
       </div>
     </div>
   </header>
-  <div class="xmas lights" aria-hidden="true" id="lights"></div>
 
   <div class="hero-wrapper">
     <div class="mandala m-tr" data-m="big" aria-hidden="true"></div>
     <div class="mandala m-bl" data-m="big" aria-hidden="true"></div>
     <section class="hero">
       <div>
-        <div class="xmas greet-hero">&#127876; Season’s Greetings &bull; Happy New Year 2027 &#10024;</div>
+        <div class="xmas greet-hero">&#10024; Happy New Year 2027 &#10024;</div>
         <div class="location-pill">
           <span class="pulse-dot"></span>
           Jyotinagar, Bagdogra &bull; Pharmaceutical Distributor
@@ -535,12 +524,12 @@
   </section>
 
 
-  <div class="xmas greet-modal" id="greetModal" role="dialog" aria-modal="true" aria-label="Season's greetings">
+  <div class="xmas greet-modal" id="greetModal" role="dialog" aria-modal="true" aria-label="Happy New Year greeting">
     <div class="greet-card">
       <div class="mandala g1" data-m="big" aria-hidden="true"></div>
       <div class="mandala g2" data-m="big" aria-hidden="true"></div>
-      <div class="greet-emoji">&#127876;&#10024;</div>
-      <h2>Merry Christmas<br>&amp; <span>Happy New Year 2027!</span></h2>
+      <div class="greet-emoji">&#127881;&#10024;</div>
+      <h2>Happy New Year<br><span>2027!</span></h2>
       <p>Wishing you and your family good health, happiness and prosperity. Thank you for trusting us as your pharma distribution partner.</p>
       <div class="greet-sign">Warm wishes from the team at<br>MEDISQUARE ENTERPRISE LLP<small>Jyotinagar, Bagdogra</small></div>
       <button type="button" class="btn btn-emerald" onclick="closeGreeting()">Thank you &mdash; View Products</button>
@@ -611,7 +600,7 @@
   </footer>
 
   <!-- Load Encrypted 203-Product Catalogue (with automatic filename fallback) -->
-  <script src="products.js?v=3"></script>
+  <script>document.write('<script src="products.js?v=' + Date.now() + '"><\/script>');</script>
 
   <script>
     function getCatalogData() {
@@ -1219,25 +1208,11 @@
   </script>
 
   <script>
-    /* Christmas & New Year greetings: shown until 7 Jan 2027, then switch themselves off */
+    /* New Year greeting: shown until 7 Jan 2027, then switches itself off */
     (function () {
       var now = new Date();
       if (now > new Date(2027, 0, 7, 23, 59)) return;
       document.documentElement.classList.add("xmas-on");
-      var L = document.getElementById("lights");
-      if (L) { var n = Math.ceil(innerWidth / 34); for (var i = 0; i < n; i++) L.appendChild(document.createElement("i")); }
-      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!reduce) {
-        var snow = document.createElement("div"); snow.className = "snow"; snow.setAttribute("aria-hidden", "true");
-        var chars = ["\u2744", "\u2745", "\u2746"];
-        for (var k = 0; k < 14; k++) {
-          var f = document.createElement("span"); f.className = "flake"; f.textContent = chars[k % 3];
-          f.style.left = (Math.random() * 100) + "%"; f.style.fontSize = (7 + Math.random() * 7) + "px";
-          f.style.setProperty("--d", (16 + Math.random() * 14) + "s"); f.style.setProperty("--w", (-Math.random() * 20) + "s");
-          f.style.setProperty("--sx", (Math.random() * 120 - 60) + "px"); snow.appendChild(f);
-        }
-        document.body.appendChild(snow);
-      }
       var seen = false; try { seen = sessionStorage.getItem("greetSeen") === "1"; } catch (e) {}
       var modal = document.getElementById("greetModal");
       window.closeGreeting = function () { modal.classList.remove("open"); try { sessionStorage.setItem("greetSeen", "1"); } catch (e) {} };
