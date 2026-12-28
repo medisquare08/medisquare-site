@@ -363,6 +363,24 @@
       .float-bit, .spot { display: none; }
     }
 
+    /* ===== Company groups ===== */
+    #companyGroups { display: none; }
+    body.grouped #companyGroups { display: block; }
+    body.grouped #flatTable, body.grouped #mobileCardsList { display: none !important; }
+    .co-group { background: #fff; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(15,23,42,.03); }
+    .co-group > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 16px; font-weight: 800; color: var(--navy); font-size: 1.02rem; }
+    .co-group > summary::-webkit-details-marker { display: none; }
+    .co-group > summary .co-meta { display: flex; align-items: center; gap: 10px; font-size: .82rem; font-weight: 700; color: var(--emerald-dark); }
+    .co-group > summary .co-meta span { background: var(--emerald-soft); border-radius: 999px; padding: 3px 11px; }
+    .co-group > summary .co-meta::after { content: "\25BE"; font-size: 1rem; color: var(--navy); transition: transform .2s; }
+    .co-group[open] > summary { border-bottom: 1px solid var(--border); background: var(--emerald-soft); }
+    .co-group[open] > summary .co-meta::after { transform: rotate(180deg); }
+    .co-group .table-wrap { border: 0; border-radius: 0; box-shadow: none; display: block; }
+    .co-group .mobile-cards-list { display: none; }
+    @media (max-width: 768px) {
+      .co-group .table-wrap { display: none; }
+      .co-group .mobile-cards-list { display: flex; flex-direction: column; gap: 8px; padding: 10px; }
+    }
     /* ===== New Year greeting (auto-hides after 7 Jan 2027) ===== */
     .xmas { display: none; }
     .xmas-on .xmas { display: block; }
@@ -503,7 +521,7 @@
     </div>
 
     <!-- Desktop View: Full Multi-Column Table -->
-    <div class="table-wrap">
+    <div class="table-wrap" id="flatTable">
       <table>
         <thead>
           <tr>
@@ -521,6 +539,9 @@
 
     <!-- Mobile View: Slim Compact Cards -->
     <div class="mobile-cards-list" id="mobileCardsList"></div>
+
+    <!-- Company groups (shown when the search box is empty) -->
+    <div id="companyGroups"></div>
   </section>
 
 
@@ -873,6 +894,12 @@
 
       const isUnlocked = Array.isArray(unlockedPtrs) && unlockedPtrs.length === catalogList.length;
 
+      if (query.trim() === "") {
+        hintEl.style.display = "none";
+        renderGroups(isUnlocked);
+        return;
+      }
+
       const scored = catalogList
         .map((item, idx) => {
           const res = smartMatchScore(query, item);
@@ -895,53 +922,78 @@
         return;
       }
 
+      document.body.classList.remove("grouped");
       scored.forEach(p => {
-        const inCart = isUnlocked ? cart.find(c => c.serial === p.serial) : null;
-
-        // 1. Desktop Table Row
-        const tr = document.createElement("tr");
-        const ptrCell = isUnlocked
-          ? `<span class="ptr-val">&#8377;${p.ptr.toFixed(2)}</span>`
-          : `<span class="locked-cell">&#128274; Enter PIN to view</span>`;
-
-        const actionCell = isUnlocked ? `<td class="act" data-serial="${p.serial}">${actionInner(p.serial)}</td>` : ``;
-
-        tr.innerHTML = `
-          <td style="color:#64748b; font-weight:600;">${p.serial}</td>
-          <td><span class="prod-title">${p.name}</span><span class="prod-company">${p.company}</span></td>
-          <td class="prod-salt">${p.salt}</td>
-          <td class="mrp-val">&#8377;${p.mrp.toFixed(2)}</td>
-          <td>${ptrCell}</td>
-          ${actionCell}
-        `;
-        tbody.appendChild(tr);
-
-        // 2. Slim Mobile Card
-        const card = document.createElement("div");
-        card.className = "m-card";
-
-        const mPtrHtml = isUnlocked
-          ? `<span class="m-ptr">PTR: &#8377;${p.ptr.toFixed(2)}</span>`
-          : `<span class="m-locked">&#128274; Locked</span>`;
-
-        const mActionHtml = isUnlocked ? `<div class="m-act" data-serial="${p.serial}" style="display:contents">${actionInner(p.serial)}</div>` : ``;
-
-        card.innerHTML = `
-          <div class="m-card-top">
-            <div class="m-card-name"><span class="m-card-num">#${p.serial}</span>${p.name}</div>
-            <div class="m-card-company">${shortCompany(p.company)}</div>
-          </div>
-          <div class="m-card-salt">${p.salt}</div>
-          <div class="m-card-bottom">
-            <div class="m-prices">
-              <span class="m-mrp">MRP: <strong>&#8377;${p.mrp.toFixed(2)}</strong></span>
-              ${mPtrHtml}
-            </div>
-            ${mActionHtml}
-          </div>
-        `;
-        mobileList.appendChild(card);
+        tbody.appendChild(buildRow(p, isUnlocked));
+        mobileList.appendChild(buildCard(p, isUnlocked));
       });
+    }
+
+    function buildRow(p, isUnlocked) {
+      const tr = document.createElement("tr");
+      const ptrCell = isUnlocked
+        ? `<span class="ptr-val">&#8377;${p.ptr.toFixed(2)}</span>`
+        : `<span class="locked-cell">&#128274; Enter PIN to view</span>`;
+      const actionCell = isUnlocked ? `<td class="act" data-serial="${p.serial}">${actionInner(p.serial)}</td>` : ``;
+      tr.innerHTML = `
+        <td style="color:#64748b; font-weight:600;">${p.serial}</td>
+        <td><span class="prod-title">${p.name}</span><span class="prod-company">${p.company}</span></td>
+        <td class="prod-salt">${p.salt}</td>
+        <td class="mrp-val">&#8377;${p.mrp.toFixed(2)}</td>
+        <td>${ptrCell}</td>
+        ${actionCell}
+      `;
+      return tr;
+    }
+
+    function buildCard(p, isUnlocked) {
+      const card = document.createElement("div");
+      card.className = "m-card";
+      const mPtrHtml = isUnlocked
+        ? `<span class="m-ptr">PTR: &#8377;${p.ptr.toFixed(2)}</span>`
+        : `<span class="m-locked">&#128274; Locked</span>`;
+      const mActionHtml = isUnlocked ? `<div class="m-act" data-serial="${p.serial}" style="display:contents">${actionInner(p.serial)}</div>` : ``;
+      card.innerHTML = `
+        <div class="m-card-top">
+          <div class="m-card-name"><span class="m-card-num">#${p.serial}</span>${p.name}</div>
+          <div class="m-card-company">${shortCompany(p.company)}</div>
+        </div>
+        <div class="m-card-salt">${p.salt}</div>
+        <div class="m-card-bottom">
+          <div class="m-prices">
+            <span class="m-mrp">MRP: <strong>&#8377;${p.mrp.toFixed(2)}</strong></span>
+            ${mPtrHtml}
+          </div>
+          ${mActionHtml}
+        </div>
+      `;
+      return card;
+    }
+
+    // Company groups: shown when the search box is empty. Each group opens to its products (A-Z).
+    var openCompanies = new Set();
+    function renderGroups(isUnlocked) {
+      const box = document.getElementById("companyGroups");
+      const byCo = {};
+      catalogList.forEach((item, idx) => {
+        const p = { ...item, serial: idx + 1, ptr: isUnlocked ? unlockedPtrs[idx] : null };
+        (byCo[item.company] = byCo[item.company] || []).push(p);
+      });
+      const names = Object.keys(byCo).sort((a, b) => (byCo[b].length - byCo[a].length) || a.localeCompare(b));
+      box.innerHTML = "";
+      names.forEach(co => {
+        const d = document.createElement("details");
+        d.className = "co-group";
+        if (openCompanies.has(co)) d.open = true;
+        d.innerHTML = `<summary>${co}<div class="co-meta"><span>${byCo[co].length} product${byCo[co].length > 1 ? "s" : ""}</span></div></summary>
+          <div class="table-wrap"><table><thead><tr><th>#</th><th>Product Name</th><th>Composition / Salt</th><th>MRP (&#8377;)</th><th>PTR (&#8377;) &bull; EXCL. GST</th>${isUnlocked ? "<th>Order</th>" : ""}</tr></thead><tbody></tbody></table></div>
+          <div class="mobile-cards-list"></div>`;
+        const tb = d.querySelector("tbody"), ml = d.querySelector(".mobile-cards-list");
+        byCo[co].forEach(p => { tb.appendChild(buildRow(p, isUnlocked)); ml.appendChild(buildCard(p, isUnlocked)); });
+        d.addEventListener("toggle", () => { d.open ? openCompanies.add(co) : openCompanies.delete(co); });
+        box.appendChild(d);
+      });
+      document.body.classList.add("grouped");
     }
 
     function actionInner(serial) {
