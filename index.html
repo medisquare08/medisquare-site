@@ -433,7 +433,7 @@
         </div>
       </a>
       <div class="nav-actions">
-        <a href="#rate-list" class="nav-link" id="navCountLink">Product &amp; PTR List</a>
+        <a href="#rate-list" class="nav-link" id="navCountLink">Product List</a>
         <a href="mailto:medisquareent@gmail.com" class="nav-link">medisquareent@gmail.com</a>
         <a href="Medisquare Enterprise product list.pdf" download="Medisquare Enterprise product list.pdf" class="nav-btn">Download PDF</a>
       </div>
@@ -500,8 +500,8 @@
     <div class="section-header">
       <svg class="ornament" data-orn viewBox="0 0 230 34" aria-hidden="true"></svg>
       <div class="section-tag" id="catalogueTag">Complete Alphabetical Product List (A–Z)</div>
-      <h2>Product Catalogue &amp; PTR</h2>
-      <p><strong>All PTR prices are excluding GST (5% GST extra as applicable).</strong><br>Smart search finds medicines, salts, and companies even with minor spelling mistakes.</p>
+      <h2>Product Catalogue</h2>
+      <p><strong>Add items to your order and send it on WhatsApp. We confirm your rates on every order.</strong><br>Smart search finds medicines, salts, and companies even with minor spelling mistakes.</p>
     </div>
 
     <div class="rate-controls">
@@ -509,15 +509,6 @@
         <input type="text" id="searchInput" placeholder="Search medicine, salt, or company (typo-friendly)..." onkeyup="renderCatalog()" />
         <div class="search-hint" id="searchHint"></div>
       </div>
-      <div class="pin-box" id="pinForm">
-        <input type="password" id="pinInput" placeholder="Enter Retailer PIN" maxlength="16" onkeydown="if(event.key==='Enter') unlockRates()" />
-        <button type="button" class="btn btn-navy" id="unlockBtn" style="padding: 11px 16px;" onclick="unlockRates()">Unlock PTR</button>
-      </div>
-      <div class="unlocked-badge" id="unlockedBadge">
-        <span>&#10003; PTR Unlocked (Excl. GST)</span>
-        <button type="button" class="lock-btn" onclick="lockRates()">Lock</button>
-      </div>
-      <div class="error-msg" id="errorMsg">Incorrect PIN. Please contact Medisquare Enterprise LLP on WhatsApp for your retailer passcode.</div>
     </div>
 
     <!-- Desktop View: Full Multi-Column Table -->
@@ -529,8 +520,7 @@
             <th>Product Name</th>
             <th>Composition / Salt</th>
             <th>MRP (&#8377;)</th>
-            <th>PTR (&#8377;) &bull; EXCL. GST</th>
-            <th id="actionHeader" style="display:none;">Order</th>
+            <th>Order</th>
           </tr>
         </thead>
         <tbody id="productTableBody"></tbody>
@@ -568,8 +558,8 @@
       </button>
     </div>
     <div class="order-bar-info">
-      <div><span class="highlight" id="cartCount">0</span> items &bull; Subtotal: <span class="highlight" id="cartTotal">&#8377;0.00</span></div>
-      <div class="order-bar-note">*Exclusive of 5% GST (Est. +5% GST: <strong id="cartGstTotal" style="color:#fff;">&#8377;0.00</strong>)</div>
+      <div><span class="highlight" id="cartCount">0</span> items in your order</div>
+      <div class="order-bar-note">Rates are confirmed when we receive your order</div>
     </div>
   </div>
 
@@ -582,18 +572,7 @@
       </div>
       <div class="cart-modal-body" id="cartModalBody"></div>
       <div class="cart-modal-footer">
-        <div class="cart-summary-line">
-          <span>Subtotal (Exclusive of 5% GST):</span>
-          <strong id="modalSubTotal" style="color:var(--navy);">&#8377;0.00</strong>
-        </div>
-        <div class="cart-summary-line">
-          <span>Estimated 5% GST:</span>
-          <span id="modalGstAmount">&#8377;0.00</span>
-        </div>
-        <div class="cart-summary-total">
-          <span>Estimated Total (Incl. 5% GST):</span>
-          <span id="modalGrandTotal" style="color:var(--emerald-dark);">&#8377;0.00</span>
-        </div>
+        <div class="cart-summary-line"><span>Rates are confirmed when we receive your order.</span></div>
         <div class="cart-modal-btns">
           <button type="button" class="btn-clear-cart" onclick="clearCart()">Clear All</button>
           <button type="button" class="btn-send-wa" style="padding: 10px 14px;" onclick="sendWhatsAppOrder()">Send Order on WhatsApp</button>
@@ -634,24 +613,13 @@
       return [];
     }
 
-    function getVaultData() {
-      if (typeof encryptedPtrVault !== "undefined" && encryptedPtrVault) {
-        return encryptedPtrVault;
-      }
-      if (typeof window.encryptedPtrVault !== "undefined" && window.encryptedPtrVault) {
-        return window.encryptedPtrVault;
-      }
-      return null;
-    }
-
     let catalogList = getCatalogData();
-    let unlockedPtrs = null;
     let cart = [];
 
     function updateHeaderCounters() {
       catalogList = getCatalogData();
       if (catalogList.length > 0) {
-        document.getElementById("navCountLink").textContent = `Product & PTR List (${catalogList.length})`;
+        document.getElementById("navCountLink").textContent = `Product List (${catalogList.length})`;
         document.getElementById("heroSkuCount").textContent = `${catalogList.length}+`;
         document.getElementById("catalogueTag").textContent = `Complete Alphabetical Product List (${catalogList.length} Products • A–Z)`;
       }
@@ -754,122 +722,6 @@
     }
 
     // --- Web Crypto AES-256 + HMAC-SHA256 Vault Decryption ---
-    function b64ToBytes(b64) {
-      const bin = atob(b64);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return bytes;
-    }
-
-    async function unlockRates() {
-      const pin = document.getElementById("pinInput").value.trim();
-      const errorMsg = document.getElementById("errorMsg");
-      const btn = document.getElementById("unlockBtn");
-      const vault = getVaultData();
-
-      if (!vault) {
-        errorMsg.textContent = "Cannot verify PIN because products.js is missing or not loaded yet.";
-        errorMsg.style.display = "block";
-        return;
-      }
-
-      if (!pin) {
-        errorMsg.textContent = "Please enter your Retailer PIN.";
-        errorMsg.style.display = "block";
-        return;
-      }
-
-      btn.textContent = "Verifying...";
-      btn.disabled = true;
-
-      try {
-        const salt = b64ToBytes(vault.salt);
-        const iv = b64ToBytes(vault.iv);
-        const ciphertext = b64ToBytes(vault.ciphertext);
-        const expectedHmac = b64ToBytes(vault.hmac);
-
-        const enc = new TextEncoder();
-        const baseKey = await crypto.subtle.importKey(
-          "raw",
-          enc.encode(pin),
-          "PBKDF2",
-          false,
-          ["deriveBits"]
-        );
-
-        const derivedBits = await crypto.subtle.deriveBits(
-          {
-            name: "PBKDF2",
-            salt: salt,
-            iterations: vault.iterations,
-            hash: "SHA-256"
-          },
-          baseKey,
-          512
-        );
-
-        const aesKeyBytes = derivedBits.slice(0, 32);
-        const macKeyBytes = derivedBits.slice(32, 64);
-
-        const macKey = await crypto.subtle.importKey(
-          "raw",
-          macKeyBytes,
-          { name: "HMAC", hash: "SHA-256" },
-          false,
-          ["verify"]
-        );
-
-        const dataToAuth = new Uint8Array(iv.length + ciphertext.length);
-        dataToAuth.set(iv, 0);
-        dataToAuth.set(ciphertext, iv.length);
-
-        const isValid = await crypto.subtle.verify("HMAC", macKey, expectedHmac, dataToAuth);
-        if (!isValid) throw new Error("Invalid PIN");
-
-        const aesKey = await crypto.subtle.importKey(
-          "raw",
-          aesKeyBytes,
-          { name: "AES-CBC" },
-          false,
-          ["decrypt"]
-        );
-
-        const plainBuffer = await crypto.subtle.decrypt(
-          { name: "AES-CBC", iv: iv },
-          aesKey,
-          ciphertext
-        );
-
-        const decryptedJson = new TextDecoder().decode(plainBuffer);
-        unlockedPtrs = JSON.parse(decryptedJson);
-
-        errorMsg.style.display = "none";
-        document.getElementById("pinForm").style.display = "none";
-        document.getElementById("unlockedBadge").style.display = "inline-flex";
-        document.getElementById("actionHeader").style.display = "table-cell";
-        renderCatalog();
-      } catch (e) {
-        unlockedPtrs = null;
-        errorMsg.textContent = "Incorrect PIN. Please contact Medisquare Enterprise LLP on WhatsApp for your retailer passcode.";
-        errorMsg.style.display = "block";
-      } finally {
-        btn.textContent = "Unlock PTR";
-        btn.disabled = false;
-      }
-    }
-
-    function lockRates() {
-      unlockedPtrs = null;
-      cart = [];
-      closeCartModal();
-      updateOrderBar();
-      document.getElementById("pinInput").value = "";
-      document.getElementById("pinForm").style.display = "flex";
-      document.getElementById("unlockedBadge").style.display = "none";
-      document.getElementById("actionHeader").style.display = "none";
-      renderCatalog();
-    }
-
     function shortCompany(comp) {
       if (comp === "Torrent Pharmaceuticals") return "Torrent";
       if (comp === "Alkem Laboratories") return "Alkem";
@@ -892,7 +744,7 @@
         return;
       }
 
-      const isUnlocked = Array.isArray(unlockedPtrs) && unlockedPtrs.length === catalogList.length;
+      const isUnlocked = true; // ordering is always enabled; no rates are shown
 
       if (query.trim() === "") {
         hintEl.style.display = "none";
@@ -903,7 +755,7 @@
       const scored = catalogList
         .map((item, idx) => {
           const res = smartMatchScore(query, item);
-          return { ...item, serial: idx + 1, ptr: isUnlocked ? unlockedPtrs[idx] : null, ...res };
+          return { ...item, serial: idx + 1, ...res };
         })
         .filter(p => p.matched)
         .sort((a, b) => (b.score - a.score) || (a.serial - b.serial));
@@ -917,7 +769,7 @@
       }
 
       if (scored.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="${isUnlocked ? 6 : 5}" style="text-align:center; padding:24px; color:#64748b; font-weight:600;">No matching medicines or salts found for "${query}".</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:#64748b; font-weight:600;">No matching medicines or salts found for "${query}".</td></tr>`;
         mobileList.innerHTML = `<div class="m-card" style="text-align:center; padding:18px; color:#64748b; font-weight:600;">No matching medicines or salts found for "${query}".</div>`;
         return;
       }
@@ -931,16 +783,12 @@
 
     function buildRow(p, isUnlocked) {
       const tr = document.createElement("tr");
-      const ptrCell = isUnlocked
-        ? `<span class="ptr-val">&#8377;${p.ptr.toFixed(2)}</span>`
-        : `<span class="locked-cell">&#128274; Enter PIN to view</span>`;
-      const actionCell = isUnlocked ? `<td class="act" data-serial="${p.serial}">${actionInner(p.serial)}</td>` : ``;
+      const actionCell = true ? `<td class="act" data-serial="${p.serial}">${actionInner(p.serial)}</td>` : ``;
       tr.innerHTML = `
         <td style="color:#64748b; font-weight:600;">${p.serial}</td>
         <td><span class="prod-title">${p.name}</span><span class="prod-company">${p.company}</span></td>
         <td class="prod-salt">${p.salt}</td>
         <td class="mrp-val">&#8377;${p.mrp.toFixed(2)}</td>
-        <td>${ptrCell}</td>
         ${actionCell}
       `;
       return tr;
@@ -949,9 +797,6 @@
     function buildCard(p, isUnlocked) {
       const card = document.createElement("div");
       card.className = "m-card";
-      const mPtrHtml = isUnlocked
-        ? `<span class="m-ptr">PTR: &#8377;${p.ptr.toFixed(2)}</span>`
-        : `<span class="m-locked">&#128274; Locked</span>`;
       const mActionHtml = isUnlocked ? `<div class="m-act" data-serial="${p.serial}" style="display:contents">${actionInner(p.serial)}</div>` : ``;
       card.innerHTML = `
         <div class="m-card-top">
@@ -962,7 +807,6 @@
         <div class="m-card-bottom">
           <div class="m-prices">
             <span class="m-mrp">MRP: <strong>&#8377;${p.mrp.toFixed(2)}</strong></span>
-            ${mPtrHtml}
           </div>
           ${mActionHtml}
         </div>
@@ -976,7 +820,7 @@
       const box = document.getElementById("companyGroups");
       const byCo = {};
       catalogList.forEach((item, idx) => {
-        const p = { ...item, serial: idx + 1, ptr: isUnlocked ? unlockedPtrs[idx] : null };
+        const p = { ...item, serial: idx + 1 };
         (byCo[item.company] = byCo[item.company] || []).push(p);
       });
       const names = Object.keys(byCo).sort((a, b) => (byCo[b].length - byCo[a].length) || a.localeCompare(b));
@@ -986,7 +830,7 @@
         d.className = "co-group";
         if (openCompanies.has(co)) d.open = true;
         d.innerHTML = `<summary>${co}<div class="co-meta"><span>${byCo[co].length} product${byCo[co].length > 1 ? "s" : ""}</span></div></summary>
-          <div class="table-wrap"><table><thead><tr><th>#</th><th>Product Name</th><th>Composition / Salt</th><th>MRP (&#8377;)</th><th>PTR (&#8377;) &bull; EXCL. GST</th>${isUnlocked ? "<th>Order</th>" : ""}</tr></thead><tbody></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>#</th><th>Product Name</th><th>Composition / Salt</th><th>MRP (&#8377;)</th><th>Order</th></tr></thead><tbody></tbody></table></div>
           <div class="mobile-cards-list"></div>`;
         const tb = d.querySelector("tbody"), ml = d.querySelector(".mobile-cards-list");
         byCo[co].forEach(p => { tb.appendChild(buildRow(p, isUnlocked)); ml.appendChild(buildCard(p, isUnlocked)); });
@@ -1009,13 +853,11 @@
     }
 
     function addToCart(serial) {
-      if (!unlockedPtrs) return;
       const prod = catalogList[serial - 1];
-      const ptr = unlockedPtrs[serial - 1];
-      if (!prod || ptr == null) return;
+      if (!prod) return;
       const existing = cart.find(item => item.serial === serial);
       if (existing) existing.qty += 1;
-      else cart.push({ serial, name: prod.name, company: prod.company, ptr: ptr, qty: 1 });
+      else cart.push({ serial, name: prod.name, company: prod.company, qty: 1 });
       updateOrderBar();
       refreshRow(serial);
     }
@@ -1043,14 +885,10 @@
 
     function updateOrderBar() {
       const bar = document.getElementById("orderBar");
-      if (cart.length === 0 || !unlockedPtrs) { bar.style.display = "none"; return; }
+      if (cart.length === 0) { bar.style.display = "none"; return; }
       const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
-      const subTotal = cart.reduce((sum, i) => sum + (i.ptr * i.qty), 0);
-      const withGst = subTotal * 1.05;
       document.getElementById("btnCartCount").textContent = totalItems;
       document.getElementById("cartCount").textContent = totalItems;
-      document.getElementById("cartTotal").textContent = "₹" + subTotal.toFixed(2);
-      document.getElementById("cartGstTotal").textContent = "₹" + withGst.toFixed(2);
       bar.style.display = "flex";
     }
 
@@ -1068,19 +906,16 @@
       const body = document.getElementById("cartModalBody");
       body.innerHTML = "";
       let totalItems = 0;
-      let subTotal = 0;
 
       cart.forEach(item => {
-        const lineTotal = item.ptr * item.qty;
         totalItems += item.qty;
-        subTotal += lineTotal;
 
         const row = document.createElement("div");
         row.className = "cart-item-row";
         row.innerHTML = `
           <div class="cart-item-details">
             <span class="cart-item-name">${item.name}</span>
-            <span class="cart-item-meta">${item.company} &bull; PTR: ₹${item.ptr.toFixed(2)}</span>
+            <span class="cart-item-meta">${item.company}</span>
           </div>
           <div class="cart-item-right">
             <div class="qty-controls">
@@ -1088,32 +923,21 @@
               <span class="qty-num">${item.qty}</span>
               <button type="button" class="qty-btn" onclick="changeQty(${item.serial}, 1)">+</button>
             </div>
-            <span class="cart-item-total">₹${lineTotal.toFixed(2)}</span>
           </div>
         `;
         body.appendChild(row);
       });
 
-      const gstAmount = subTotal * 0.05;
-      const grandTotal = subTotal + gstAmount;
       document.getElementById("modalItemCount").textContent = totalItems;
-      document.getElementById("modalSubTotal").textContent = "₹" + subTotal.toFixed(2);
-      document.getElementById("modalGstAmount").textContent = "₹" + gstAmount.toFixed(2);
-      document.getElementById("modalGrandTotal").textContent = "₹" + grandTotal.toFixed(2);
     }
 
     function sendWhatsAppOrder() {
       if (cart.length === 0) return;
       let lines = ["*Wholesale Order - Medisquare Enterprise LLP*", ""];
-      let subTotal = 0;
       cart.forEach((item, index) => {
-        const lineTotal = item.ptr * item.qty;
-        subTotal += lineTotal;
-        lines.push(`${index + 1}. ${item.name} (${item.company}) x ${item.qty} @ ₹${item.ptr.toFixed(2)} = ₹${lineTotal.toFixed(2)}`);
+        lines.push(`${index + 1}. ${item.name} (${item.company}) x ${item.qty}`);
       });
-      const gstAmount = subTotal * 0.05;
-      const grandTotal = subTotal + gstAmount;
-      lines.push("", `*Estimated Subtotal: ₹${subTotal.toFixed(2)} (Exclusive of 5% GST)*`, `Estimated 5% GST: ₹${gstAmount.toFixed(2)}`, `*Estimated Total (Incl. 5% GST): ₹${grandTotal.toFixed(2)}*`, "", "_Note: All PTR rates above are exclusive of 5% GST._");
+      lines.push("", "Please confirm rates and availability.");
       window.open(`https://wa.me/917430000456?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
     }
 
