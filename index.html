@@ -823,7 +823,9 @@
         const p = { ...item, serial: idx + 1 };
         (byCo[item.company] = byCo[item.company] || []).push(p);
       });
-      const names = Object.keys(byCo).sort((a, b) => (byCo[b].length - byCo[a].length) || a.localeCompare(b));
+      const ORDER = ["Cipla", "Alkem Laboratories", "Torrent Pharmaceuticals"];
+      const rank = c => { if (c === "Other") return 99; const i = ORDER.indexOf(c); return i < 0 ? ORDER.length : i; };
+      const names = Object.keys(byCo).sort((a, b) => (rank(a) - rank(b)) || (byCo[b].length - byCo[a].length) || a.localeCompare(b));
       box.innerHTML = "";
       names.forEach(co => {
         const d = document.createElement("details");
